@@ -256,8 +256,8 @@
           "execs": [
             "jql"
           ],
-          "version": "9.0.3",
-          "last_release": "2026-09-08"
+          "version": "9.0.5",
+          "last_release": "2026-11-15"
         },
         "jaq": {
           "description": "A clone of jq — a JSON data processing tool",
@@ -326,8 +326,8 @@
           "execs": [
             "nu"
           ],
-          "version": "0.116.1",
-          "last_release": "2026-10-04"
+          "version": "0.117.0",
+          "last_release": "2026-11-10"
         },
         "zellij": {
           "description": "A terminal workspace with batteries included — multiplexer alternative to tmux",
@@ -335,8 +335,8 @@
           "execs": [
             "zellij"
           ],
-          "version": "0.45.1",
-          "last_release": "2026-08-28"
+          "version": "0.46.0",
+          "last_release": "2026-11-11"
         },
         "atuin": {
           "description": "Magical shell history — sync, search, and backup your shell history",
@@ -344,8 +344,8 @@
           "execs": [
             "atuin"
           ],
-          "version": "18.24.4",
-          "last_release": "2026-10-30"
+          "version": "18.24.8",
+          "last_release": "2026-11-13"
         },
         "zoxide": {
           "description": "A smarter `cd` command — jump to frecent directories",
@@ -594,8 +594,8 @@
           "execs": [
             "cargo-audit"
           ],
-          "version": "0.22.2",
-          "last_release": "2026-06-05"
+          "version": "0.23.0",
+          "last_release": "2026-11-10"
         },
         "cargo-deny": {
           "description": "Lint your dependencies: licenses, bans, advisories, sources",
@@ -603,8 +603,8 @@
           "execs": [
             "cargo-deny"
           ],
-          "version": "0.20.2",
-          "last_release": "2026-07-09"
+          "version": "0.21.0",
+          "last_release": "2026-11-16"
         },
         "cargo-udeps": {
           "description": "Find unused dependencies in your Cargo.toml",
@@ -621,8 +621,8 @@
           "execs": [
             "cargo-nextest"
           ],
-          "version": "0.9.151",
-          "last_release": "2026-11-03",
+          "version": "0.9.152",
+          "last_release": "2026-11-13",
           "examples": [
             {
               "cmd": "cargo install cargo-nextest",
@@ -725,8 +725,8 @@
               "description": "Run the extension's tests in the initialized PostgreSQL environment"
             }
           ],
-          "version": "0.19.3",
-          "last_release": "2026-09-27"
+          "version": "0.20.0",
+          "last_release": "2026-11-12"
         },
         "cargo-binstall": {
           "description": "Install prebuilt Rust binaries without having to compile from source",
@@ -734,8 +734,8 @@
           "execs": [
             "cargo-binstall"
           ],
-          "version": "1.26.2",
-          "last_release": "2026-10-31"
+          "version": "1.27.0",
+          "last_release": "2026-11-11"
         },
         "cargo-update": {
           "description": "Cargo subcommand for checking and applying updates to installed executables",
@@ -743,8 +743,8 @@
           "execs": [
             "cargo-install-update"
           ],
-          "version": "22.1.1",
-          "last_release": "2026-07-27"
+          "version": "22.1.5",
+          "last_release": "2026-11-15"
         },
         "cargo-cache": {
           "description": "Manage cargo cache (`~/.cargo/`), print sizes and remove directories",
@@ -890,8 +890,8 @@
           "execs": [
             "cargo-machete"
           ],
-          "version": "0.9.2",
-          "last_release": "2026-04-15"
+          "version": "0.10.1",
+          "last_release": "2026-11-16"
         },
         "cargo-sort": {
           "description": "Check that tables and items in `Cargo.toml` are lexically sorted",
@@ -1077,8 +1077,8 @@
           "execs": [
             "oha"
           ],
-          "version": "1.16.0",
-          "last_release": "2026-08-23"
+          "version": "1.17.0",
+          "last_release": "2026-11-14"
         },
         "xh": {
           "description": "A friendly and fast tool for sending HTTP requests — HTTPie clone in Rust",
@@ -1159,8 +1159,8 @@
           "execs": [
             "feroxbuster"
           ],
-          "version": "2.13.1",
-          "last_release": "2025-12-13"
+          "version": "2.14.0",
+          "last_release": "2026-11-12"
         },
         "rustscan": {
           "description": "The modern port scanner — fast and extensible with a scripting engine",
