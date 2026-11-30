@@ -29,8 +29,8 @@
           "execs": [
             "bat"
           ],
-          "version": "0.26.1",
-          "last_release": "2025-12-02"
+          "version": "0.27.0",
+          "last_release": "2026-11-28"
         },
         "sd": {
           "description": "An intuitive find & replace CLI — an alternative to `sed`",
@@ -189,8 +189,8 @@
           "execs": [
             "dust"
           ],
-          "version": "1.2.7",
-          "last_release": "2026-11-01",
+          "version": "1.2.8",
+          "last_release": "2026-11-25",
           "examples": [
             {
               "cmd": "cargo install du-dust",
@@ -335,8 +335,8 @@
           "execs": [
             "zellij"
           ],
-          "version": "0.46.0",
-          "last_release": "2026-11-11"
+          "version": "0.46.1",
+          "last_release": "2026-11-24"
         },
         "atuin": {
           "description": "Magical shell history — sync, search, and backup your shell history",
@@ -386,8 +386,8 @@
           "execs": [
             "delta"
           ],
-          "version": "0.22.0",
-          "last_release": "2026-11-23",
+          "version": "0.23.0",
+          "last_release": "2026-11-28",
           "examples": [
             {
               "cmd": "cargo install git-delta",
@@ -503,8 +503,8 @@
           "execs": [
             "sccache"
           ],
-          "version": "0.20.0",
-          "last_release": "2026-11-23"
+          "version": "0.20.1",
+          "last_release": "2026-11-24"
         }
       }
     },
@@ -557,8 +557,8 @@
           "execs": [
             "cargo-expand"
           ],
-          "version": "1.0.127",
-          "last_release": "2026-10-09"
+          "version": "1.0.128",
+          "last_release": "2026-11-28"
         },
         "cargo-outdated": {
           "description": "Displays when Rust dependencies are out of date",
@@ -585,8 +585,8 @@
               "description": "Fuzz a target binary using seed inputs in `in` and write results to `out`"
             }
           ],
-          "version": "0.18.2",
-          "last_release": "2026-05-11"
+          "version": "0.19.0",
+          "last_release": "2026-11-27"
         },
         "cargo-audit": {
           "description": "Audit `Cargo.lock` for crates with security vulnerabilities",
@@ -603,8 +603,8 @@
           "execs": [
             "cargo-deny"
           ],
-          "version": "0.22.0",
-          "last_release": "2026-11-19"
+          "version": "0.22.2",
+          "last_release": "2026-11-27"
         },
         "cargo-udeps": {
           "description": "Find unused dependencies in your Cargo.toml",
@@ -734,8 +734,8 @@
           "execs": [
             "cargo-binstall"
           ],
-          "version": "1.28.0",
-          "last_release": "2026-11-21"
+          "version": "1.29.0",
+          "last_release": "2026-11-28"
         },
         "cargo-update": {
           "description": "Cargo subcommand for checking and applying updates to installed executables",
@@ -853,8 +853,8 @@
           "execs": [
             "cargo-auditable"
           ],
-          "version": "0.7.7",
-          "last_release": "2026-10-02"
+          "version": "0.7.8",
+          "last_release": "2026-11-25"
         },
         "cargo-bundle": {
           "description": "Wrap Rust executables in OS-specific app bundles",
