@@ -317,8 +317,8 @@
           "execs": [
             "starship"
           ],
-          "version": "1.27.0",
-          "last_release": "2026-10-17"
+          "version": "1.28.0",
+          "last_release": "2026-12-06"
         },
         "nu": {
           "description": "Nushell — a new type of shell where data is structured",
@@ -344,8 +344,8 @@
           "execs": [
             "atuin"
           ],
-          "version": "18.25.1",
-          "last_release": "2026-11-20"
+          "version": "18.26.0",
+          "last_release": "2026-12-03"
         },
         "zoxide": {
           "description": "A smarter `cd` command — jump to frecent directories",
@@ -353,8 +353,8 @@
           "execs": [
             "zoxide"
           ],
-          "version": "0.10.0",
-          "last_release": "2026-07-04"
+          "version": "0.11.0",
+          "last_release": "2026-12-03"
         },
         "skim": {
           "description": "Fuzzy finder in Rust — an alternative to fzf",
@@ -423,8 +423,8 @@
           "execs": [
             "jj"
           ],
-          "version": "0.47.1",
-          "last_release": "2026-11-05",
+          "version": "0.48.0",
+          "last_release": "2026-12-03",
           "examples": [
             {
               "cmd": "cargo install jj-cli",
@@ -503,8 +503,8 @@
           "execs": [
             "sccache"
           ],
-          "version": "0.20.1",
-          "last_release": "2026-11-24"
+          "version": "0.21.0",
+          "last_release": "2026-12-04"
         }
       }
     },
@@ -557,8 +557,8 @@
           "execs": [
             "cargo-expand"
           ],
-          "version": "1.0.128",
-          "last_release": "2026-11-28"
+          "version": "1.0.129",
+          "last_release": "2026-12-01"
         },
         "cargo-outdated": {
           "description": "Displays when Rust dependencies are out of date",
@@ -585,8 +585,8 @@
               "description": "Fuzz a target binary using seed inputs in `in` and write results to `out`"
             }
           ],
-          "version": "0.19.0",
-          "last_release": "2026-11-27"
+          "version": "0.19.2",
+          "last_release": "2026-12-05"
         },
         "cargo-audit": {
           "description": "Audit `Cargo.lock` for crates with security vulnerabilities",
@@ -603,8 +603,8 @@
           "execs": [
             "cargo-deny"
           ],
-          "version": "0.22.2",
-          "last_release": "2026-11-27"
+          "version": "0.22.3",
+          "last_release": "2026-12-03"
         },
         "cargo-udeps": {
           "description": "Find unused dependencies in your Cargo.toml",
@@ -674,8 +674,8 @@
           "execs": [
             "cargo-tarpaulin"
           ],
-          "version": "0.37.6",
-          "last_release": "2026-11-05"
+          "version": "0.38.1",
+          "last_release": "2026-12-07"
         },
         "cargo-generate": {
           "description": "A developer tool to help you get up and running quickly with a new Rust project",
@@ -743,8 +743,8 @@
           "execs": [
             "cargo-install-update"
           ],
-          "version": "22.1.5",
-          "last_release": "2026-11-15"
+          "version": "22.1.7",
+          "last_release": "2026-12-07"
         },
         "cargo-cache": {
           "description": "Manage cargo cache (`~/.cargo/`), print sizes and remove directories",
@@ -770,8 +770,8 @@
           "execs": [
             "cargo-hack"
           ],
-          "version": "0.6.46",
-          "last_release": "2026-11-01"
+          "version": "0.6.47",
+          "last_release": "2026-12-03"
         },
         "cargo-llvm-cov": {
           "description": "Cargo subcommand to easily use LLVM source-based code coverage",
@@ -779,8 +779,8 @@
           "execs": [
             "cargo-llvm-cov"
           ],
-          "version": "0.9.2",
-          "last_release": "2026-11-20",
+          "version": "0.9.4",
+          "last_release": "2026-12-06",
           "examples": [
             {
               "cmd": "cargo install cargo-llvm-cov",
@@ -817,8 +817,8 @@
           "execs": [
             "cargo-semver-checks"
           ],
-          "version": "0.51.0",
-          "last_release": "2026-10-03"
+          "version": "0.52.0",
+          "last_release": "2026-12-02"
         },
         "cargo-chef": {
           "description": "A cargo-subcommand to speed up Rust Docker builds using Docker layer caching",
@@ -1192,8 +1192,8 @@
           "execs": [
             "topgrade"
           ],
-          "version": "17.17.0",
-          "last_release": "2026-11-17"
+          "version": "18.0.0",
+          "last_release": "2026-12-06"
         }
       }
     },
