@@ -227,7 +227,7 @@ cargo binstall yazi-fm yazi-cli
 | [nu](https://github.com/nushell/nushell) | Nushell — a new type of shell where data is structured | `nu` | 0.118.0<br>2026-12-19 | ★ 41.3k<br>↓ 4.3k | 1k contributors<br>73 open PRs | MIT |
 | [pipr](https://github.com/elkowar/pipr) | Interactive, shell-command editor with preview and safe execution | `pipr` | 0.1.0<br>2025-05-03 | ★ 553<br>↓ 11 | 4 contributors<br>3 open PRs | MIT<br>**Quiet** |
 | [skim](https://github.com/skim-rs/skim) | Fuzzy finder in Rust — an alternative to fzf | `sk` | 5.9.0<br>2026-10-27 | ★ 7k<br>↓ 92.6k | 117 contributors<br>4 open PRs | MIT |
-| [starship](https://github.com/starship/starship) | The minimal, blazing-fast, and infinitely customizable prompt for any shell | `starship` | 1.28.1<br>2026-12-19 | ★ 61.3k<br>↓ 12.5k | 715 contributors<br>273 open PRs | ISC |
+| [starship](https://github.com/starship/starship) | The minimal, blazing-fast, and infinitely customizable prompt for any shell | `starship` | 1.28.1<br>2026-12-19 | ★ 61.3k<br>↓ 12.5k | 715 contributors<br>274 open PRs | ISC |
 | [zellij](https://github.com/zellij-org/zellij) | A terminal workspace with batteries included — multiplexer alternative to tmux | `zellij` | 0.46.2<br>2026-12-23 | ★ 36.8k<br>↓ 4.1k | 243 contributors<br>452 open PRs | MIT |
 | [zoxide](https://github.com/ajeetdsouza/zoxide) | A smarter `cd` command — jump to frecent directories | `zoxide` | 0.11.0<br>2026-12-03 | ★ 41.2k<br>↓ 6.7k | 123 contributors<br>72 open PRs | MIT |
 
@@ -240,7 +240,7 @@ cargo binstall yazi-fm yazi-cli
 | Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
 |:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
 | [git-cliff](https://github.com/orhun/git-cliff) | A highly customizable changelog generator that follows conventional commits | `git-cliff` | 2.14.2<br>2026-09-18 | ★ 12.5k<br>↓ 16k | 177 contributors<br>55 open PRs | MIT OR Apache-2.0 |
-| [git-delta](https://github.com/dandavison/delta) | A syntax-highlighting pager for git, diff, grep, and blame output | `delta` | 0.25.0<br>2026-12-18 | ★ 33.1k<br>↓ 5.8k | 183 contributors<br>184 open PRs | MIT |
+| [git-delta](https://github.com/dandavison/delta) | A syntax-highlighting pager for git, diff, grep, and blame output | `delta` | 0.25.0<br>2026-12-18 | ★ 33.1k<br>↓ 5.8k | 183 contributors<br>185 open PRs | MIT |
 | [gitui](https://github.com/gitui-org/gitui) | Blazing fast terminal-UI for git, written in Rust | `gitui` | 0.28.1<br>2026-03-24 | ★ 22.7k<br>↓ 589 | 150 contributors<br>128 open PRs | MIT |
 | [jj-cli](https://github.com/jj-vcs/jj) | Jujutsu — a Git-compatible VCS that is both simple and powerful | `jj` | 0.48.0<br>2026-12-03 | ★ 32.9k<br>↓ 16.9k | 419 contributors<br>453 open PRs | Apache-2.0 |
 | [onefetch](https://github.com/o2sh/onefetch) | Git repository summary on your terminal — languages, stats and commit info | `onefetch` | 3.5.0<br>2026-12-19 | ★ 12.1k<br>↓ 716 | 177 contributors<br>29 open PRs | MIT |
@@ -324,7 +324,7 @@ watchexec -- cargo check
 | [cargo-afl](https://github.com/rust-fuzz/afl.rs) | Fuzz Rust programs with AFL++ to find crashes and security bugs | `cargo-afl` | 0.19.2<br>2026-12-05 | ★ 1.8k<br>↓ 16.2k | 47 contributors<br>2 open PRs | Apache-2.0 |
 | [cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit) | Audit `Cargo.lock` for crates with security vulnerabilities | `cargo-audit` | 0.23.0<br>2026-11-10 | ★ 2k<br>↓ 2M | 137 contributors<br>23 open PRs | Apache-2.0 OR MIT |
 | [cargo-auditable](https://github.com/rust-secure-code/cargo-auditable) | Make production Rust binaries auditable — embed dep info into the binary | `cargo-auditable` | 0.7.8<br>2026-11-25 | ★ 896<br>↓ 371.4k | 22 contributors<br>3 open PRs | MIT OR Apache-2.0 |
-| [cargo-binstall](https://github.com/cargo-bins/cargo-binstall) | Install prebuilt Rust binaries without having to compile from source | `cargo-binstall` | 1.31.0<br>2026-12-20 | ★ 3k<br>↓ 69.2k | 96 contributors<br>21 open PRs | GPL-3.0-only |
+| [cargo-binstall](https://github.com/cargo-bins/cargo-binstall) | Install prebuilt Rust binaries without having to compile from source | `cargo-binstall` | 1.31.0<br>2026-12-20 | ★ 3k<br>↓ 69.2k | 96 contributors<br>22 open PRs | GPL-3.0-only |
 | [cargo-bloat](https://github.com/RazrFalcon/cargo-bloat) | Find out what takes most of the space in your executable | `cargo-bloat` | 0.12.1<br>2024-05-10 | ★ 2.7k<br>↓ 22.7k | 21 contributors<br>4 open PRs | MIT<br>**Quiet** |
 | [cargo-bundle](https://github.com/burtonageo/cargo-bundle) | Wrap Rust executables in OS-specific app bundles | `cargo-bundle` | 0.12.0<br>2026-09-20 | ★ 1.3k<br>↓ 9.5k | 45 contributors<br>7 open PRs | MIT OR Apache-2.0 |
 | [cargo-cache](https://github.com/matthiaskrgr/cargo-cache) | Manage cargo cache (`~/.cargo/`), print sizes and remove directories | `cargo-cache` | 0.8.3<br>2022-09-11 | ★ 1k<br>↓ 14.2k | 8 contributors<br>3 open PRs | MIT OR Apache-2.0<br>**Quiet** |
@@ -559,7 +559,7 @@ cargox bat ./README.md
 | [mdbook-linkcheck](https://github.com/Michael-F-Bryan/mdbook-linkcheck) | A backend for mdbook that validates links | `mdbook-linkcheck` | 0.7.7<br>2022-10-03 | ★ 170<br>↓ 11.4k | 12 contributors<br>7 open PRs | MIT<br>**Quiet** |
 | [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid) | A preprocessor for mdbook that renders Mermaid diagrams | `mdbook-mermaid` | 0.17.1<br>2026-08-14 | ★ 456<br>↓ 42.2k | 12 contributors<br>0 open PRs | MPL-2.0 |
 | [presenterm](https://github.com/mfontanini/presenterm) | A markdown terminal slideshow tool | `presenterm` | 0.16.1<br>2026-02-20 | ★ 9k<br>↓ 204 | 72 contributors<br>9 open PRs | BSD-2-Clause |
-| [typst-cli](https://github.com/typst/typst) | A new markup-based typesetting system for the sciences | `typst` | 0.15.1<br>2026-07-17 | ★ 58k<br>↓ 5.4k | 482 contributors<br>67 open PRs | Apache-2.0 |
+| [typst-cli](https://github.com/typst/typst) | A new markup-based typesetting system for the sciences | `typst` | 0.15.1<br>2026-07-17 | ★ 58k<br>↓ 5.4k | 482 contributors<br>68 open PRs | Apache-2.0 |
 
 
 <details>
