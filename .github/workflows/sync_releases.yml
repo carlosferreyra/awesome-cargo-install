@@ -93,7 +93,7 @@ jobs:
           README_STATUS: ${{ steps.readme.outcome }}
           PUBLISH_STATUS: ${{ steps.publish.outcome }}
           PUBLISHED_CHANGES: ${{ steps.publish.outputs.changed }}
-        run: python3 scripts/actions_summary.py sync
+        run: cargo +nightly -Zscript scripts/actions_summary.rs sync
 
       - name: Upload failure details
         if: failure()

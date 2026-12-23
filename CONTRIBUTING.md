@@ -272,7 +272,8 @@ cargo +nightly -Zscript scripts/latest_release.rs
 cargo +nightly -Zscript scripts/test_clients.rs -- --all --output output.log
 
 # run maintenance-script and publishing regression checks without installing catalog tools
-python3 -m unittest discover -s tests -v
+cargo +nightly -Zscript test --manifest-path tests/maintenance.rs
+cargo +nightly -Zscript test --manifest-path scripts/actions_summary.rs
 cargo +nightly -Zscript test --manifest-path scripts/readme.rs
 cargo +nightly -Zscript test --manifest-path scripts/metrics.rs
 ```

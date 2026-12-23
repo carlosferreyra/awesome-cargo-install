@@ -78,7 +78,8 @@ jobs:
         id: tests
         run: |
           {
-            python3 -m unittest discover -s tests -v
+            cargo +nightly -Zscript test --manifest-path tests/maintenance.rs
+            cargo +nightly -Zscript test --manifest-path scripts/actions_summary.rs
             cargo +nightly -Zscript test --manifest-path scripts/readme.rs
             cargo +nightly -Zscript test --manifest-path scripts/metrics.rs
           } 2>&1 | tee tests.log
@@ -95,7 +96,7 @@ jobs:
           CATALOG_STATUS: ${{ steps.catalog.outcome }}
           TESTS_STATUS: ${{ steps.tests.outcome }}
           README_STATUS: ${{ steps.readme.outcome }}
-        run: python3 scripts/actions_summary.py catalog
+        run: cargo +nightly -Zscript scripts/actions_summary.rs catalog
 
       - name: Upload failure details
         if: failure()
