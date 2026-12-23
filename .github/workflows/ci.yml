@@ -77,7 +77,11 @@ jobs:
       - name: Test maintenance scripts
         id: tests
         run: |
-          { python3 -m unittest discover -s tests -v; } 2>&1 | tee tests.log
+          {
+            python3 -m unittest discover -s tests -v
+            cargo +nightly -Zscript test --manifest-path scripts/readme.rs
+            cargo +nightly -Zscript test --manifest-path scripts/metrics.rs
+          } 2>&1 | tee tests.log
 
       - name: Check README freshness
         id: readme

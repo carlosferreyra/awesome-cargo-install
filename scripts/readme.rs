@@ -7,6 +7,9 @@ edition = "2024"
 [dependencies]
 serde_json = "1"
 minijinja = { version = "2", features = ["loader", "json"] }
+
+[dev-dependencies]
+jsonschema = { version = "0.33", default-features = false }
 ---
 //! Generate or check README.md from tools.json using the Jinja2 template in `template/`.
 
@@ -26,6 +29,72 @@ fn repo_root() -> PathBuf {
 
 fn escape_pipe(value: Value) -> String {
     value.as_str().unwrap_or("").replace('|', "\\|")
+}
+
+/// 1234 -> 1.2k, rounded down.
+fn short(count: u64) -> String {
+    for (size, suffix) in [(1_000_000_000, "B"), (1_000_000, "M"), (1_000, "k")] {
+        if count >= size {
+            return match (count / size, count % size * 10 / size) {
+                (whole, 0) => format!("{whole}{suffix}"),
+                (whole, tenth) => format!("{whole}.{tenth}{suffix}"),
+            };
+        }
+    }
+    count.to_string()
+}
+
+fn cell(lines: Vec<String>) -> String {
+    if lines.is_empty() { "—".into() } else { lines.join("<br>") }
+}
+
+fn metrics(tool: &Value) -> Json {
+    serde_json::to_value(tool).map(|tool| tool["metrics"].clone()).unwrap_or_default()
+}
+
+fn shared(metrics: &Json) -> &'static str {
+    if metrics["shared_repo"] == true { "\\*" } else { "" }
+}
+
+fn popularity(tool: Value) -> String {
+    let metrics = metrics(&tool);
+    let mut lines = Vec::new();
+    if let Some(stars) = metrics["stars"].as_u64() {
+        lines.push(format!("★ {}{}", short(stars), shared(&metrics)));
+    }
+    if let Some(downloads) = metrics["downloads"].as_u64() {
+        lines.push(format!("↓ {}", short(downloads)));
+    }
+    cell(lines)
+}
+
+fn activity(tool: Value) -> String {
+    let metrics = metrics(&tool);
+    let mut lines = Vec::new();
+    for (field, noun) in [("contributors", "contributor"), ("open_prs", "open PR")] {
+        if let Some(count) = metrics[field].as_u64() {
+            let plural = if count == 1 { "" } else { "s" };
+            lines.push(format!("{} {noun}{plural}{}", short(count), shared(&metrics)));
+        }
+    }
+    cell(lines)
+}
+
+fn labels(tool: Value) -> String {
+    let metrics = metrics(&tool);
+    let license = metrics["license"].as_str().map(str::to_string);
+    let labels = metrics["labels"].as_array().into_iter().flatten().filter_map(Json::as_str);
+    cell(license.into_iter().chain(labels.map(|label| format!("**{label}**"))).collect())
+}
+
+fn environment(template_dir: &Path) -> Environment<'static> {
+    let mut env = Environment::new();
+    env.set_loader(path_loader(template_dir));
+    env.add_filter("escape_pipe", escape_pipe);
+    env.add_filter("popularity", popularity);
+    env.add_filter("activity", activity);
+    env.add_filter("labels", labels);
+    env
 }
 
 fn main() -> ExitCode {
@@ -82,9 +151,7 @@ fn main() -> ExitCode {
         })
         .sum();
 
-    let mut env = Environment::new();
-    env.set_loader(path_loader(&template_dir));
-    env.add_filter("escape_pipe", escape_pipe);
+    let env = environment(&template_dir);
 
     let tmpl = match env.get_template("README.md.j2") {
         Ok(t) => t,
@@ -132,5 +199,37 @@ fn main() -> ExitCode {
     ExitCode::SUCCESS
 }
 
-#[allow(dead_code)]
-fn _unused(_p: &Path) {}
+/// Every awesome list must render the shared test case to the same table.
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn read(path: &str) -> String {
+        let root = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
+        std::fs::read_to_string(root.join(path)).unwrap()
+    }
+
+    fn json(path: &str) -> Json {
+        serde_json::from_str(&read(path)).unwrap()
+    }
+
+    #[test]
+    fn table_matches_the_other_lists() {
+        let env = environment(&Path::new(env!("CARGO_MANIFEST_DIR")).join("../template"));
+        let categories = &json("tests/shared/fixture.json")["categories"];
+        let page = env
+            .get_template("README.md.j2")
+            .unwrap()
+            .render(minijinja::context! { categories, total_tools => 4 })
+            .unwrap();
+        assert!(page.contains(&read("tests/shared/fixture.md")), "{page}");
+    }
+
+    #[test]
+    fn catalog_follows_the_shared_schema() {
+        let schema = jsonschema::validator_for(&json("tests/shared/tools.schema.json")).unwrap();
+        let catalog = json("tools.json");
+        let errors: Vec<String> = schema.iter_errors(&catalog).map(|e| e.to_string()).collect();
+        assert!(errors.is_empty(), "{errors:?}");
+    }
+}

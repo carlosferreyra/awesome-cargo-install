@@ -49,21 +49,33 @@ Inspired by <a href="https://github.com/rust-unofficial/awesome-rust">awesome-ru
 - [Environment & Package Management](#environment-and-package-management) (2)
 - [Images & Media](#images-and-media) (2)
 
+## Reading the table
+
+Any tool can be listed, whatever its age or popularity. These numbers are updated weekly to help you
+judge for yourself, and don't affect what gets listed.
+
+- **Popularity:** ★ GitHub stars and ↓ crates.io downloads last month. Automated installs inflate downloads.
+- **Activity:** contributors and open pull requests on GitHub.
+- **New:** first released less than 90 days ago. **Quiet:** no release for a year, often because the
+  tool is finished. **Archived:** the source repository is read-only.
+- **\*** The repository is shared by several listed tools, so its numbers cover all of them.
+- **—** Not available.
+
 
 <a id="command-line-utilities"></a>
 
 ## Command-line Utilities
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [bat](https://github.com/sharkdp/bat) | A `cat(1)` clone with syntax highlighting and Git integration | `bat` | 0.27.0<br>2026-11-28 |
-| [coreutils](https://github.com/uutils/coreutils) | Cross-platform Rust rewrite of the GNU coreutils | `coreutils` | 0.13.0<br>2026-11-20 |
-| [grex](https://github.com/pemistahl/grex) | Generate regular expressions from user-provided test cases | `grex` | 1.4.6<br>2025-11-14 |
-| [hyperfine](https://github.com/sharkdp/hyperfine) | A command-line benchmarking tool with statistical analysis | `hyperfine` | 2.0.0<br>2026-10-07 |
-| [ripgrep](https://github.com/BurntSushi/ripgrep) | Recursively search directories for a regex pattern — a faster grep | `rg` | 16.0.0<br>2026-11-22 |
-| [sd](https://github.com/chmln/sd) | An intuitive find & replace CLI — an alternative to `sed` | `sd` | 1.0.0<br>2023-11-08 |
-| [tealdeer](https://github.com/dbrgn/tealdeer) | A very fast implementation of `tldr` in Rust | `tldr` | 1.9.1<br>2026-10-24 |
-| [tokei](https://github.com/XAMPPRocky/tokei) | Count lines of code across a codebase, grouped by language | `tokei` | 15.0.0<br>2026-09-06 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [bat](https://github.com/sharkdp/bat) | A `cat(1)` clone with syntax highlighting and Git integration | `bat` | 0.27.0<br>2026-11-28 | — | — | — |
+| [coreutils](https://github.com/uutils/coreutils) | Cross-platform Rust rewrite of the GNU coreutils | `coreutils` | 0.13.0<br>2026-11-20 | — | — | — |
+| [grex](https://github.com/pemistahl/grex) | Generate regular expressions from user-provided test cases | `grex` | 1.4.6<br>2025-11-14 | — | — | — |
+| [hyperfine](https://github.com/sharkdp/hyperfine) | A command-line benchmarking tool with statistical analysis | `hyperfine` | 2.0.0<br>2026-10-07 | — | — | — |
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | Recursively search directories for a regex pattern — a faster grep | `rg` | 16.0.0<br>2026-11-22 | — | — | — |
+| [sd](https://github.com/chmln/sd) | An intuitive find & replace CLI — an alternative to `sed` | `sd` | 1.0.0<br>2023-11-08 | — | — | — |
+| [tealdeer](https://github.com/dbrgn/tealdeer) | A very fast implementation of `tldr` in Rust | `tldr` | 1.9.1<br>2026-10-24 | — | — | — |
+| [tokei](https://github.com/XAMPPRocky/tokei) | Count lines of code across a codebase, grouped by language | `tokei` | 15.0.0<br>2026-09-06 | — | — | — |
 
 
 <details>
@@ -119,20 +131,20 @@ tldr tar
 
 ## File Management
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [broot](https://github.com/Canop/broot) | A new way to see and navigate directory trees | `broot` | 1.63.0<br>2026-12-12 |
-| [du-dust](https://github.com/bootandy/dust) | A more intuitive version of `du` in Rust | `dust` | 1.2.8<br>2026-11-25 |
-| [eza](https://github.com/eza-community/eza) | A modern, maintained replacement for `ls` | `eza` | 0.23.5<br>2026-07-19 |
-| [fd-find](https://github.com/sharkdp/fd) | A simple, fast and user-friendly alternative to `find` | `fd` | 10.5.2<br>2026-11-07 |
-| [felix](https://github.com/kyoheiu/felix) | A tui file manager with Vim-like key mapping | `fx` | 2.16.1<br>2025-04-12 |
-| [kondo](https://github.com/tbillington/kondo) | Cleans non-essential files from your software projects | `kondo` | 0.9.0<br>2026-01-23 |
-| [nomino](https://github.com/yaa110/nomino) | Batch rename utility for developers | `nomino` | 1.6.4<br>2025-08-07 |
-| [ouch](https://github.com/ouch-org/ouch) | Painless compression and decompression for your terminal | `ouch` | 0.8.3<br>2026-09-13 |
-| [tre-command](https://github.com/dduan/tre) | A modern alternative to `tree` with git/gitignore awareness | `tre` | 0.4.0<br>2022-06-19 |
-| [xplr](https://github.com/sayanarijit/xplr) | A hackable, minimal, fast TUI file explorer | `xplr` | 1.2.2<br>2026-10-25 |
-| [yazi-cli](https://github.com/sxyazi/yazi) | Companion CLI for the Yazi terminal file manager | `ya` | 26.5.6<br>2026-05-05 |
-| [yazi-fm](https://github.com/sxyazi/yazi) | Blazing fast terminal file manager written in Rust, based on async I/O | `yazi` | 26.5.6<br>2026-05-05 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [broot](https://github.com/Canop/broot) | A new way to see and navigate directory trees | `broot` | 1.63.0<br>2026-12-12 | — | — | — |
+| [du-dust](https://github.com/bootandy/dust) | A more intuitive version of `du` in Rust | `dust` | 1.2.8<br>2026-11-25 | — | — | — |
+| [eza](https://github.com/eza-community/eza) | A modern, maintained replacement for `ls` | `eza` | 0.23.5<br>2026-07-19 | — | — | — |
+| [fd-find](https://github.com/sharkdp/fd) | A simple, fast and user-friendly alternative to `find` | `fd` | 10.5.2<br>2026-11-07 | — | — | — |
+| [felix](https://github.com/kyoheiu/felix) | A tui file manager with Vim-like key mapping | `fx` | 2.16.1<br>2025-04-12 | — | — | — |
+| [kondo](https://github.com/tbillington/kondo) | Cleans non-essential files from your software projects | `kondo` | 0.9.0<br>2026-01-23 | — | — | — |
+| [nomino](https://github.com/yaa110/nomino) | Batch rename utility for developers | `nomino` | 1.6.4<br>2025-08-07 | — | — | — |
+| [ouch](https://github.com/ouch-org/ouch) | Painless compression and decompression for your terminal | `ouch` | 0.8.3<br>2026-09-13 | — | — | — |
+| [tre-command](https://github.com/dduan/tre) | A modern alternative to `tree` with git/gitignore awareness | `tre` | 0.4.0<br>2022-06-19 | — | — | — |
+| [xplr](https://github.com/sayanarijit/xplr) | A hackable, minimal, fast TUI file explorer | `xplr` | 1.2.2<br>2026-10-25 | — | — | — |
+| [yazi-cli](https://github.com/sxyazi/yazi) | Companion CLI for the Yazi terminal file manager | `ya` | 26.5.6<br>2026-05-05 | — | — | — |
+| [yazi-fm](https://github.com/sxyazi/yazi) | Blazing fast terminal file manager written in Rust, based on async I/O | `yazi` | 26.5.6<br>2026-05-05 | — | — | — |
 
 
 <details>
@@ -194,14 +206,14 @@ cargo binstall yazi-fm yazi-cli
 
 ## Data Processing
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [choose](https://github.com/theryangeary/choose) | A human-friendly and fast alternative to `cut` and (sometimes) `awk` | `choose` | 1.3.7<br>2025-08-26 |
-| [jaq](https://github.com/01mf02/jaq) | A clone of jq — a JSON data processing tool | `jaq` | 3.2.0<br>2026-11-19 |
-| [jql](https://github.com/yamafaktory/jql) | A JSON Query Language CLI tool | `jql` | 9.0.6<br>2026-12-07 |
-| [qsv](https://github.com/dathere/qsv) | CSVs sliced, diced & analyzed — a blazing-fast data-wrangling toolkit | `qsv` | 16.1.0<br>2026-02-15 |
-| [sqlx-cli](https://github.com/launchbadge/sqlx) | Command-line utility for SQLx — creates DBs, runs migrations, prepares offline data | `sqlx`, `cargo-sqlx` | 0.9.1<br>2026-11-18 |
-| [xan](https://github.com/medialab/xan) | The CSV magician — process CSV files from the command line | `xan` | 0.61.0<br>2026-09-11 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [choose](https://github.com/theryangeary/choose) | A human-friendly and fast alternative to `cut` and (sometimes) `awk` | `choose` | 1.3.7<br>2025-08-26 | — | — | — |
+| [jaq](https://github.com/01mf02/jaq) | A clone of jq — a JSON data processing tool | `jaq` | 3.2.0<br>2026-11-19 | — | — | — |
+| [jql](https://github.com/yamafaktory/jql) | A JSON Query Language CLI tool | `jql` | 9.0.6<br>2026-12-07 | — | — | — |
+| [qsv](https://github.com/dathere/qsv) | CSVs sliced, diced & analyzed — a blazing-fast data-wrangling toolkit | `qsv` | 16.1.0<br>2026-02-15 | — | — | — |
+| [sqlx-cli](https://github.com/launchbadge/sqlx) | Command-line utility for SQLx — creates DBs, runs migrations, prepares offline data | `sqlx`, `cargo-sqlx` | 0.9.1<br>2026-11-18 | — | — | — |
+| [xan](https://github.com/medialab/xan) | The CSV magician — process CSV files from the command line | `xan` | 0.61.0<br>2026-09-11 | — | — | — |
 
 
 
@@ -209,15 +221,15 @@ cargo binstall yazi-fm yazi-cli
 
 ## Shells, Prompts & Terminals
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [atuin](https://github.com/atuinsh/atuin) | Magical shell history — sync, search, and backup your shell history | `atuin` | 18.29.0<br>2026-12-18 |
-| [nu](https://github.com/nushell/nushell) | Nushell — a new type of shell where data is structured | `nu` | 0.118.0<br>2026-12-19 |
-| [pipr](https://github.com/elkowar/pipr) | Interactive, shell-command editor with preview and safe execution | `pipr` | 0.1.0<br>2025-05-03 |
-| [skim](https://github.com/skim-rs/skim) | Fuzzy finder in Rust — an alternative to fzf | `sk` | 5.9.0<br>2026-10-27 |
-| [starship](https://github.com/starship/starship) | The minimal, blazing-fast, and infinitely customizable prompt for any shell | `starship` | 1.28.1<br>2026-12-19 |
-| [zellij](https://github.com/zellij-org/zellij) | A terminal workspace with batteries included — multiplexer alternative to tmux | `zellij` | 0.46.1<br>2026-11-24 |
-| [zoxide](https://github.com/ajeetdsouza/zoxide) | A smarter `cd` command — jump to frecent directories | `zoxide` | 0.11.0<br>2026-12-03 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [atuin](https://github.com/atuinsh/atuin) | Magical shell history — sync, search, and backup your shell history | `atuin` | 18.29.0<br>2026-12-18 | — | — | — |
+| [nu](https://github.com/nushell/nushell) | Nushell — a new type of shell where data is structured | `nu` | 0.118.0<br>2026-12-19 | — | — | — |
+| [pipr](https://github.com/elkowar/pipr) | Interactive, shell-command editor with preview and safe execution | `pipr` | 0.1.0<br>2025-05-03 | — | — | — |
+| [skim](https://github.com/skim-rs/skim) | Fuzzy finder in Rust — an alternative to fzf | `sk` | 5.9.0<br>2026-10-27 | — | — | — |
+| [starship](https://github.com/starship/starship) | The minimal, blazing-fast, and infinitely customizable prompt for any shell | `starship` | 1.28.1<br>2026-12-19 | — | — | — |
+| [zellij](https://github.com/zellij-org/zellij) | A terminal workspace with batteries included — multiplexer alternative to tmux | `zellij` | 0.46.1<br>2026-11-24 | — | — | — |
+| [zoxide](https://github.com/ajeetdsouza/zoxide) | A smarter `cd` command — jump to frecent directories | `zoxide` | 0.11.0<br>2026-12-03 | — | — | — |
 
 
 
@@ -225,13 +237,13 @@ cargo binstall yazi-fm yazi-cli
 
 ## Git & Version Control
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [git-cliff](https://github.com/orhun/git-cliff) | A highly customizable changelog generator that follows conventional commits | `git-cliff` | 2.14.2<br>2026-09-18 |
-| [git-delta](https://github.com/dandavison/delta) | A syntax-highlighting pager for git, diff, grep, and blame output | `delta` | 0.25.0<br>2026-12-18 |
-| [gitui](https://github.com/gitui-org/gitui) | Blazing fast terminal-UI for git, written in Rust | `gitui` | 0.28.1<br>2026-03-24 |
-| [jj-cli](https://github.com/jj-vcs/jj) | Jujutsu — a Git-compatible VCS that is both simple and powerful | `jj` | 0.48.0<br>2026-12-03 |
-| [onefetch](https://github.com/o2sh/onefetch) | Git repository summary on your terminal — languages, stats and commit info | `onefetch` | 3.5.0<br>2026-12-19 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [git-cliff](https://github.com/orhun/git-cliff) | A highly customizable changelog generator that follows conventional commits | `git-cliff` | 2.14.2<br>2026-09-18 | — | — | — |
+| [git-delta](https://github.com/dandavison/delta) | A syntax-highlighting pager for git, diff, grep, and blame output | `delta` | 0.25.0<br>2026-12-18 | — | — | — |
+| [gitui](https://github.com/gitui-org/gitui) | Blazing fast terminal-UI for git, written in Rust | `gitui` | 0.28.1<br>2026-03-24 | — | — | — |
+| [jj-cli](https://github.com/jj-vcs/jj) | Jujutsu — a Git-compatible VCS that is both simple and powerful | `jj` | 0.48.0<br>2026-12-03 | — | — | — |
+| [onefetch](https://github.com/o2sh/onefetch) | Git repository summary on your terminal — languages, stats and commit info | `onefetch` | 3.5.0<br>2026-12-19 | — | — | — |
 
 
 <details>
@@ -275,13 +287,13 @@ jj status
 
 ## Build Tools & Task Runners
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [bacon](https://github.com/Canop/bacon) | A background Rust code checker — fast and low-friction | `bacon` | 3.27.0<br>2026-12-12 |
-| [just](https://github.com/casey/just) | A handy way to save and run project-specific commands — a modern `make` | `just` | 1.60.0<br>2026-12-20 |
-| [mask](https://github.com/jacobdeichert/mask) | A CLI task runner defined by a simple markdown file | `mask` | 0.11.7<br>2026-01-10 |
-| [sccache](https://github.com/mozilla/sccache) | Shared compilation cache — a `ccache`-like compiler wrapper that avoids recompilation | `sccache` | 0.22.0<br>2026-12-19 |
-| [watchexec-cli](https://github.com/watchexec/watchexec) | Executes commands in response to file modifications | `watchexec` | 2.9.1<br>2026-12-12 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [bacon](https://github.com/Canop/bacon) | A background Rust code checker — fast and low-friction | `bacon` | 3.27.0<br>2026-12-12 | — | — | — |
+| [just](https://github.com/casey/just) | A handy way to save and run project-specific commands — a modern `make` | `just` | 1.60.0<br>2026-12-20 | — | — | — |
+| [mask](https://github.com/jacobdeichert/mask) | A CLI task runner defined by a simple markdown file | `mask` | 0.11.7<br>2026-01-10 | — | — | — |
+| [sccache](https://github.com/mozilla/sccache) | Shared compilation cache — a `ccache`-like compiler wrapper that avoids recompilation | `sccache` | 0.22.0<br>2026-12-19 | — | — | — |
+| [watchexec-cli](https://github.com/watchexec/watchexec) | Executes commands in response to file modifications | `watchexec` | 2.9.1<br>2026-12-12 | — | — | — |
 
 
 <details>
@@ -307,46 +319,46 @@ watchexec -- cargo check
 
 ## Cargo Subcommands
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [cargo-afl](https://github.com/rust-fuzz/afl.rs) | Fuzz Rust programs with AFL++ to find crashes and security bugs | `cargo-afl` | 0.19.2<br>2026-12-05 |
-| [cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit) | Audit `Cargo.lock` for crates with security vulnerabilities | `cargo-audit` | 0.23.0<br>2026-11-10 |
-| [cargo-auditable](https://github.com/rust-secure-code/cargo-auditable) | Make production Rust binaries auditable — embed dep info into the binary | `cargo-auditable` | 0.7.8<br>2026-11-25 |
-| [cargo-binstall](https://github.com/cargo-bins/cargo-binstall) | Install prebuilt Rust binaries without having to compile from source | `cargo-binstall` | 1.31.0<br>2026-12-20 |
-| [cargo-bloat](https://github.com/RazrFalcon/cargo-bloat) | Find out what takes most of the space in your executable | `cargo-bloat` | 0.12.1<br>2024-05-10 |
-| [cargo-bundle](https://github.com/burtonageo/cargo-bundle) | Wrap Rust executables in OS-specific app bundles | `cargo-bundle` | 0.12.0<br>2026-09-20 |
-| [cargo-cache](https://github.com/matthiaskrgr/cargo-cache) | Manage cargo cache (`~/.cargo/`), print sizes and remove directories | `cargo-cache` | 0.8.3<br>2022-09-11 |
-| [cargo-chef](https://github.com/LukeMathWalker/cargo-chef) | A cargo-subcommand to speed up Rust Docker builds using Docker layer caching | `cargo-chef` | 0.1.78<br>2026-08-12 |
-| [cargo-deadlinks](https://github.com/deadlinks/cargo-deadlinks) | Cargo subcommand for checking your `cargo doc` output for broken links | `cargo-deadlinks`, `deadlinks` | 0.8.1<br>2021-10-13 |
-| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | Lint your dependencies: licenses, bans, advisories, sources | `cargo-deny` | 0.22.3<br>2026-12-03 |
-| [cargo-dist](https://github.com/axodotdev/cargo-dist) | Shippable application packaging for Rust — prebuilt binary distribution | `dist` | 0.34.0<br>2026-11-02 |
-| [cargo-edit](https://github.com/killercup/cargo-edit) | Upgrade dependency versions and set package versions from the command line | `cargo-upgrade`, `cargo-set-version` | 0.13.14<br>2026-10-21 |
-| [cargo-expand](https://github.com/dtolnay/cargo-expand) | Shows the result of macro expansion and `#[derive]` expansion | `cargo-expand` | 1.0.130<br>2026-12-09 |
-| [cargo-generate](https://github.com/cargo-generate/cargo-generate) | A developer tool to help you get up and running quickly with a new Rust project | `cargo-generate` | 0.26.1<br>2026-12-08 |
-| [cargo-gpu](https://github.com/Rust-GPU/rust-gpu/tree/main/crates/cargo-gpu) | Compile Rust GPU shaders to SPIR-V and manage the experimental rust-gpu toolchain | `cargo-gpu` | 0.11.0<br>2026-10-13 |
-| [cargo-hack](https://github.com/taiki-e/cargo-hack) | A cargo subcommand for testing feature flag combinations | `cargo-hack` | 0.6.48<br>2026-12-09 |
-| [cargo-info](https://gitlab.com/imp/cargo-info) | Show crate information from the terminal, pulled from crates.io | `cargo-info` | 0.7.7<br>2024-09-06 |
-| [cargo-llvm-cov](https://github.com/taiki-e/cargo-llvm-cov) | Cargo subcommand to easily use LLVM source-based code coverage | `cargo-llvm-cov` | 0.9.4<br>2026-12-06 |
-| [cargo-machete](https://github.com/bnjbvr/cargo-machete) | Find and remove unused dependencies in your `Cargo.toml` | `cargo-machete` | 0.10.1<br>2026-11-16 |
-| [cargo-make](https://github.com/sagiegurari/cargo-make) | Rust task runner and build tool — supports tasks, dependencies, and conditions | `cargo-make`, `makers` | 0.37.24<br>2025-01-18 |
-| [cargo-modules](https://github.com/regexident/cargo-modules) | A cargo plugin for showing a tree-like overview of a crate's modules | `cargo-modules` | 0.28.0<br>2026-10-18 |
-| [cargo-msrv](https://github.com/foresterre/cargo-msrv) | Find the Minimum Supported Rust Version for your project | `cargo-msrv` | 0.19.6<br>2026-10-21 |
-| [cargo-mutants](https://github.com/sourcefrog/cargo-mutants) | Find gaps in test suites by injecting mutations and checking whether tests catch them | `cargo-mutants` | 27.1.0<br>2026-06-02 |
-| [cargo-nextest](https://github.com/nextest-rs/nextest) | A test runner for Rust with parallel execution and test profiles | `cargo-nextest` | 0.9.154<br>2026-12-14 |
-| [cargo-outdated](https://github.com/kbknapp/cargo-outdated) | Displays when Rust dependencies are out of date | `cargo-outdated` | 0.20.0<br>2026-11-23 |
-| [cargo-pgrx](https://github.com/pgcentralfoundation/pgrx/tree/develop/cargo-pgrx) | Create, test, and package PostgreSQL extensions written in Rust | `cargo-pgrx` | 0.20.1<br>2026-11-22 |
-| [cargo-release](https://github.com/crate-ci/cargo-release) | Cargo subcommand for smoothly releasing a new version of your crate | `cargo-release` | 1.1.7<br>2026-10-21 |
-| [cargo-semver-checks](https://github.com/obi1kenobi/cargo-semver-checks) | Scan your Rust crate for semver violations | `cargo-semver-checks` | 0.52.0<br>2026-12-02 |
-| [cargo-sort](https://github.com/DevinR528/cargo-sort) | Check that tables and items in `Cargo.toml` are lexically sorted | `cargo-sort` | 2.1.5<br>2026-11-19 |
-| [cargo-sweep](https://github.com/holmgr/cargo-sweep) | A cargo subcommand for cleaning unused build files created by Cargo | `cargo-sweep` | 0.8.0<br>2025-10-11 |
-| [cargo-tarpaulin](https://github.com/xd009642/tarpaulin) | A code coverage tool for Rust projects | `cargo-tarpaulin` | 0.39.0<br>2026-12-20 |
-| [cargo-udeps](https://github.com/est31/cargo-udeps) | Find unused dependencies in your Cargo.toml | `cargo-udeps` | 0.1.61<br>2026-04-29 |
-| [cargo-update](https://github.com/nabijaczleweli/cargo-update) | Cargo subcommand for checking and applying updates to installed executables | `cargo-install-update` | 22.1.7<br>2026-12-07 |
-| [cargo-vet](https://mozilla.github.io/cargo-vet/) | Track and share human dependency audits for Rust supply-chain review | `cargo-vet` | 0.10.5<br>2026-12-11 |
-| [cargo-workspaces](https://github.com/pksunkara/cargo-workspaces) | A tool for managing cargo workspaces and their crates | `cargo-workspaces`, `cargo-ws` | 0.4.2<br>2025-12-03 |
-| [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) | Cross-compile Rust projects using Zig as the linker | `cargo-zigbuild` | 0.25.1<br>2026-12-19 |
-| [cargox-cli](https://github.com/pkgxdev/cargox) | Run Rust binaries on demand, installing them automatically with cargo-binstall or cargo install | `cargox` | 0.1.0<br>2025-10-15 |
-| [flamegraph](https://github.com/flamegraph-rs/flamegraph) | Easy flamegraphs for Rust projects and anything else, without Perl or pipes | `cargo-flamegraph`, `flamegraph` | 0.6.15<br>2026-11-02 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [cargo-afl](https://github.com/rust-fuzz/afl.rs) | Fuzz Rust programs with AFL++ to find crashes and security bugs | `cargo-afl` | 0.19.2<br>2026-12-05 | — | — | — |
+| [cargo-audit](https://github.com/rustsec/rustsec/tree/main/cargo-audit) | Audit `Cargo.lock` for crates with security vulnerabilities | `cargo-audit` | 0.23.0<br>2026-11-10 | — | — | — |
+| [cargo-auditable](https://github.com/rust-secure-code/cargo-auditable) | Make production Rust binaries auditable — embed dep info into the binary | `cargo-auditable` | 0.7.8<br>2026-11-25 | — | — | — |
+| [cargo-binstall](https://github.com/cargo-bins/cargo-binstall) | Install prebuilt Rust binaries without having to compile from source | `cargo-binstall` | 1.31.0<br>2026-12-20 | — | — | — |
+| [cargo-bloat](https://github.com/RazrFalcon/cargo-bloat) | Find out what takes most of the space in your executable | `cargo-bloat` | 0.12.1<br>2024-05-10 | — | — | — |
+| [cargo-bundle](https://github.com/burtonageo/cargo-bundle) | Wrap Rust executables in OS-specific app bundles | `cargo-bundle` | 0.12.0<br>2026-09-20 | — | — | — |
+| [cargo-cache](https://github.com/matthiaskrgr/cargo-cache) | Manage cargo cache (`~/.cargo/`), print sizes and remove directories | `cargo-cache` | 0.8.3<br>2022-09-11 | — | — | — |
+| [cargo-chef](https://github.com/LukeMathWalker/cargo-chef) | A cargo-subcommand to speed up Rust Docker builds using Docker layer caching | `cargo-chef` | 0.1.78<br>2026-08-12 | — | — | — |
+| [cargo-deadlinks](https://github.com/deadlinks/cargo-deadlinks) | Cargo subcommand for checking your `cargo doc` output for broken links | `cargo-deadlinks`, `deadlinks` | 0.8.1<br>2021-10-13 | — | — | — |
+| [cargo-deny](https://github.com/EmbarkStudios/cargo-deny) | Lint your dependencies: licenses, bans, advisories, sources | `cargo-deny` | 0.22.3<br>2026-12-03 | — | — | — |
+| [cargo-dist](https://github.com/axodotdev/cargo-dist) | Shippable application packaging for Rust — prebuilt binary distribution | `dist` | 0.34.0<br>2026-11-02 | — | — | — |
+| [cargo-edit](https://github.com/killercup/cargo-edit) | Upgrade dependency versions and set package versions from the command line | `cargo-upgrade`, `cargo-set-version` | 0.13.14<br>2026-10-21 | — | — | — |
+| [cargo-expand](https://github.com/dtolnay/cargo-expand) | Shows the result of macro expansion and `#[derive]` expansion | `cargo-expand` | 1.0.130<br>2026-12-09 | — | — | — |
+| [cargo-generate](https://github.com/cargo-generate/cargo-generate) | A developer tool to help you get up and running quickly with a new Rust project | `cargo-generate` | 0.26.1<br>2026-12-08 | — | — | — |
+| [cargo-gpu](https://github.com/Rust-GPU/rust-gpu/tree/main/crates/cargo-gpu) | Compile Rust GPU shaders to SPIR-V and manage the experimental rust-gpu toolchain | `cargo-gpu` | 0.11.0<br>2026-10-13 | — | — | — |
+| [cargo-hack](https://github.com/taiki-e/cargo-hack) | A cargo subcommand for testing feature flag combinations | `cargo-hack` | 0.6.48<br>2026-12-09 | — | — | — |
+| [cargo-info](https://gitlab.com/imp/cargo-info) | Show crate information from the terminal, pulled from crates.io | `cargo-info` | 0.7.7<br>2024-09-06 | — | — | — |
+| [cargo-llvm-cov](https://github.com/taiki-e/cargo-llvm-cov) | Cargo subcommand to easily use LLVM source-based code coverage | `cargo-llvm-cov` | 0.9.4<br>2026-12-06 | — | — | — |
+| [cargo-machete](https://github.com/bnjbvr/cargo-machete) | Find and remove unused dependencies in your `Cargo.toml` | `cargo-machete` | 0.10.1<br>2026-11-16 | — | — | — |
+| [cargo-make](https://github.com/sagiegurari/cargo-make) | Rust task runner and build tool — supports tasks, dependencies, and conditions | `cargo-make`, `makers` | 0.37.24<br>2025-01-18 | — | — | — |
+| [cargo-modules](https://github.com/regexident/cargo-modules) | A cargo plugin for showing a tree-like overview of a crate's modules | `cargo-modules` | 0.28.0<br>2026-10-18 | — | — | — |
+| [cargo-msrv](https://github.com/foresterre/cargo-msrv) | Find the Minimum Supported Rust Version for your project | `cargo-msrv` | 0.19.6<br>2026-10-21 | — | — | — |
+| [cargo-mutants](https://github.com/sourcefrog/cargo-mutants) | Find gaps in test suites by injecting mutations and checking whether tests catch them | `cargo-mutants` | 27.1.0<br>2026-06-02 | — | — | — |
+| [cargo-nextest](https://github.com/nextest-rs/nextest) | A test runner for Rust with parallel execution and test profiles | `cargo-nextest` | 0.9.154<br>2026-12-14 | — | — | — |
+| [cargo-outdated](https://github.com/kbknapp/cargo-outdated) | Displays when Rust dependencies are out of date | `cargo-outdated` | 0.20.0<br>2026-11-23 | — | — | — |
+| [cargo-pgrx](https://github.com/pgcentralfoundation/pgrx/tree/develop/cargo-pgrx) | Create, test, and package PostgreSQL extensions written in Rust | `cargo-pgrx` | 0.20.1<br>2026-11-22 | — | — | — |
+| [cargo-release](https://github.com/crate-ci/cargo-release) | Cargo subcommand for smoothly releasing a new version of your crate | `cargo-release` | 1.1.7<br>2026-10-21 | — | — | — |
+| [cargo-semver-checks](https://github.com/obi1kenobi/cargo-semver-checks) | Scan your Rust crate for semver violations | `cargo-semver-checks` | 0.52.0<br>2026-12-02 | — | — | — |
+| [cargo-sort](https://github.com/DevinR528/cargo-sort) | Check that tables and items in `Cargo.toml` are lexically sorted | `cargo-sort` | 2.1.5<br>2026-11-19 | — | — | — |
+| [cargo-sweep](https://github.com/holmgr/cargo-sweep) | A cargo subcommand for cleaning unused build files created by Cargo | `cargo-sweep` | 0.8.0<br>2025-10-11 | — | — | — |
+| [cargo-tarpaulin](https://github.com/xd009642/tarpaulin) | A code coverage tool for Rust projects | `cargo-tarpaulin` | 0.39.0<br>2026-12-20 | — | — | — |
+| [cargo-udeps](https://github.com/est31/cargo-udeps) | Find unused dependencies in your Cargo.toml | `cargo-udeps` | 0.1.61<br>2026-04-29 | — | — | — |
+| [cargo-update](https://github.com/nabijaczleweli/cargo-update) | Cargo subcommand for checking and applying updates to installed executables | `cargo-install-update` | 22.1.7<br>2026-12-07 | — | — | — |
+| [cargo-vet](https://mozilla.github.io/cargo-vet/) | Track and share human dependency audits for Rust supply-chain review | `cargo-vet` | 0.10.5<br>2026-12-11 | — | — | — |
+| [cargo-workspaces](https://github.com/pksunkara/cargo-workspaces) | A tool for managing cargo workspaces and their crates | `cargo-workspaces`, `cargo-ws` | 0.4.2<br>2025-12-03 | — | — | — |
+| [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) | Cross-compile Rust projects using Zig as the linker | `cargo-zigbuild` | 0.25.1<br>2026-12-19 | — | — | — |
+| [cargox-cli](https://github.com/pkgxdev/cargox) | Run Rust binaries on demand, installing them automatically with cargo-binstall or cargo install | `cargox` | 0.1.0<br>2025-10-15 | — | — | — |
+| [flamegraph](https://github.com/flamegraph-rs/flamegraph) | Easy flamegraphs for Rust projects and anything else, without Perl or pipes | `cargo-flamegraph`, `flamegraph` | 0.6.15<br>2026-11-02 | — | — | — |
 
 
 <details>
@@ -540,14 +552,14 @@ cargox bat ./README.md
 
 ## Documentation & Writing
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [lychee](https://github.com/lycheeverse/lychee) | Check links in Markdown, HTML, local files, and websites | `lychee` | 0.24.2<br>2026-05-01 |
-| [mdbook](https://github.com/rust-lang/mdBook) | Create book-style documentation from Markdown files | `mdbook` | 0.5.4<br>2026-07-06 |
-| [mdbook-linkcheck](https://github.com/Michael-F-Bryan/mdbook-linkcheck) | A backend for mdbook that validates links | `mdbook-linkcheck` | 0.7.7<br>2022-10-03 |
-| [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid) | A preprocessor for mdbook that renders Mermaid diagrams | `mdbook-mermaid` | 0.17.1<br>2026-08-14 |
-| [presenterm](https://github.com/mfontanini/presenterm) | A markdown terminal slideshow tool | `presenterm` | 0.16.1<br>2026-02-20 |
-| [typst-cli](https://github.com/typst/typst) | A new markup-based typesetting system for the sciences | `typst` | 0.15.1<br>2026-07-17 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [lychee](https://github.com/lycheeverse/lychee) | Check links in Markdown, HTML, local files, and websites | `lychee` | 0.24.2<br>2026-05-01 | — | — | — |
+| [mdbook](https://github.com/rust-lang/mdBook) | Create book-style documentation from Markdown files | `mdbook` | 0.5.4<br>2026-07-06 | — | — | — |
+| [mdbook-linkcheck](https://github.com/Michael-F-Bryan/mdbook-linkcheck) | A backend for mdbook that validates links | `mdbook-linkcheck` | 0.7.7<br>2022-10-03 | — | — | — |
+| [mdbook-mermaid](https://github.com/badboy/mdbook-mermaid) | A preprocessor for mdbook that renders Mermaid diagrams | `mdbook-mermaid` | 0.17.1<br>2026-08-14 | — | — | — |
+| [presenterm](https://github.com/mfontanini/presenterm) | A markdown terminal slideshow tool | `presenterm` | 0.16.1<br>2026-02-20 | — | — | — |
+| [typst-cli](https://github.com/typst/typst) | A new markup-based typesetting system for the sciences | `typst` | 0.15.1<br>2026-07-17 | — | — | — |
 
 
 <details>
@@ -597,14 +609,14 @@ typst compile document.typ
 
 ## Networking & HTTP
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [bandwhich](https://github.com/imsnif/bandwhich) | Terminal bandwidth utilization tool | `bandwhich` | 0.23.1<br>2024-10-08 |
-| [gping](https://github.com/orf/gping) | Ping, but with a graph | `gping` | 1.21.0<br>2026-08-31 |
-| [oha](https://github.com/hatoo/oha) | HTTP load generator with a TUI, inspired by rakyll/hey | `oha` | 1.17.0<br>2026-11-14 |
-| [speedtest-rs](https://github.com/nelsonjchen/speedtest-rs) | Speedtest.net testing utility implemented in Rust | `speedtest-rs` | 0.2.0<br>2024-07-28 |
-| [trippy](https://trippy.rs/) | Trace network routes and measure per-hop latency and packet loss | `trip` | 0.13.0<br>2025-05-05 |
-| [xh](https://github.com/ducaale/xh) | A friendly and fast tool for sending HTTP requests — HTTPie clone in Rust | `xh` | 0.26.3<br>2026-10-21 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [bandwhich](https://github.com/imsnif/bandwhich) | Terminal bandwidth utilization tool | `bandwhich` | 0.23.1<br>2024-10-08 | — | — | — |
+| [gping](https://github.com/orf/gping) | Ping, but with a graph | `gping` | 1.21.0<br>2026-08-31 | — | — | — |
+| [oha](https://github.com/hatoo/oha) | HTTP load generator with a TUI, inspired by rakyll/hey | `oha` | 1.17.0<br>2026-11-14 | — | — | — |
+| [speedtest-rs](https://github.com/nelsonjchen/speedtest-rs) | Speedtest.net testing utility implemented in Rust | `speedtest-rs` | 0.2.0<br>2024-07-28 | — | — | — |
+| [trippy](https://trippy.rs/) | Trace network routes and measure per-hop latency and packet loss | `trip` | 0.13.0<br>2025-05-05 | — | — | — |
+| [xh](https://github.com/ducaale/xh) | A friendly and fast tool for sending HTTP requests — HTTPie clone in Rust | `xh` | 0.26.3<br>2026-10-21 | — | — | — |
 
 
 <details>
@@ -642,10 +654,10 @@ xh GET https://httpbin.org/get
 
 ## System Monitoring & Infrastructure
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [bottom](https://github.com/ClementTsang/bottom) | Yet another cross-platform graphical process/system monitor | `btm` | 0.15.0<br>2026-11-01 |
-| [procs](https://github.com/dalance/procs) | A modern replacement for `ps` written in Rust | `procs` | 0.14.12<br>2026-06-25 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [bottom](https://github.com/ClementTsang/bottom) | Yet another cross-platform graphical process/system monitor | `btm` | 0.15.0<br>2026-11-01 | — | — | — |
+| [procs](https://github.com/dalance/procs) | A modern replacement for `ps` written in Rust | `procs` | 0.14.12<br>2026-06-25 | — | — | — |
 
 
 
@@ -653,10 +665,10 @@ xh GET https://httpbin.org/get
 
 ## Security & Auditing
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [feroxbuster](https://github.com/epi052/feroxbuster) | A fast, simple, recursive content discovery tool written in Rust | `feroxbuster` | 2.14.0<br>2026-11-12 |
-| [rustscan](https://github.com/RustScan/RustScan) | The modern port scanner — fast and extensible with a scripting engine | `rustscan` | 2.4.1<br>2025-02-23 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [feroxbuster](https://github.com/epi052/feroxbuster) | A fast, simple, recursive content discovery tool written in Rust | `feroxbuster` | 2.14.0<br>2026-11-12 | — | — | — |
+| [rustscan](https://github.com/RustScan/RustScan) | The modern port scanner — fast and extensible with a scripting engine | `rustscan` | 2.4.1<br>2025-02-23 | — | — | — |
 
 
 
@@ -664,10 +676,10 @@ xh GET https://httpbin.org/get
 
 ## Environment & Package Management
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [bob-nvim](https://github.com/MordechaiHadad/bob) | A version manager for neovim written in Rust | `bob` | 4.3.0<br>2026-10-30 |
-| [topgrade](https://github.com/topgrade-rs/topgrade) | Upgrade all the things — a unified upgrade runner for many package managers | `topgrade` | 18.0.0<br>2026-12-06 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [bob-nvim](https://github.com/MordechaiHadad/bob) | A version manager for neovim written in Rust | `bob` | 4.3.0<br>2026-10-30 | — | — | — |
+| [topgrade](https://github.com/topgrade-rs/topgrade) | Upgrade all the things — a unified upgrade runner for many package managers | `topgrade` | 18.0.0<br>2026-12-06 | — | — | — |
 
 
 
@@ -675,10 +687,10 @@ xh GET https://httpbin.org/get
 
 ## Images & Media
 
-| Name | Description | Executable(s) | Latest Release |
-|:-----|:------------|:--------------|:--------------|
-| [oxipng](https://github.com/shssoichiro/oxipng) | A multithreaded lossless PNG compression optimizer | `oxipng` | 10.2.1<br>2026-09-02 |
-| [pastel](https://github.com/sharkdp/pastel) | A command-line tool to generate, analyze, convert and manipulate colors | `pastel` | 0.12.0<br>2026-02-14 |
+| Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
+|:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
+| [oxipng](https://github.com/shssoichiro/oxipng) | A multithreaded lossless PNG compression optimizer | `oxipng` | 10.2.1<br>2026-09-02 | — | — | — |
+| [pastel](https://github.com/sharkdp/pastel) | A command-line tool to generate, analyze, convert and manipulate colors | `pastel` | 0.12.0<br>2026-02-14 | — | — | — |
 
 
 

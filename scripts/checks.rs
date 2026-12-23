@@ -350,7 +350,7 @@ fn validate_generated_metadata_unchanged(base: &str, path: &str) -> Result<(), V
 
     for (name, head_tool) in head_tools {
         let base_tool = base_tools.get(&name);
-        for field in ["version", "last_release"] {
+        for field in ["version", "last_release", "metrics"] {
             let head_value = head_tool.get(field);
             let base_value = base_tool.and_then(|tool| tool.get(field));
             if base_tool.is_none() && head_value.is_some() {
