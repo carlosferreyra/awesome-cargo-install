@@ -12,6 +12,10 @@ Executable command(s):
 
 Write one or two sentences about what this CLI helps people do and why the category fits.
 
+## Are you the author or a maintainer of this tool?
+
+Yes or no. Either is fine.
+
 ## Checklist
 
 - [ ] I added the tool to `tools.json`, with any examples inside its tool definition.
