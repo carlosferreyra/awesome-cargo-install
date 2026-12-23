@@ -32,7 +32,7 @@ fn checks(kind: &str) -> Option<&'static [(&'static str, &'static str)]> {
             ("Registry fetch", "METADATA_STATUS"),
             ("Catalog after sync", "AFTER_STATUS"),
             ("README", "README_STATUS"),
-            ("Publish", "PUBLISH_STATUS"),
+            ("Patch", "PATCH_STATUS"),
         ],
         _ => return None,
     })
@@ -117,10 +117,10 @@ fn summary(kind: &str, directory: &Path, env: impl Fn(&str) -> Option<String>) -
     }
     if kind == "sync" {
         add("");
-        add(match env("PUBLISHED_CHANGES").as_deref() {
-            Some("true") => "Published updated metadata and README.",
-            Some("false") => "No changes to publish.",
-            _ => "No update was published.",
+        add(match (env("CHANGED").as_deref(), env("PATCH_STATUS").as_deref()) {
+            (Some("true"), _) => "Prepared updated metadata for the sync pull request.",
+            (_, Some("success")) => "No changes to publish.",
+            _ => "No update was prepared.",
         });
     }
     if status.as_deref() == Some("failure") {
@@ -213,7 +213,7 @@ mod tests {
 
     #[test]
     fn sync_without_changes_says_so() {
-        let env = [("JOB_STATUS", "success"), ("PUBLISHED_CHANGES", "false")];
+        let env = [("JOB_STATUS", "success"), ("PATCH_STATUS", "success")];
         assert!(summarize("sync", &[], &env).contains("No changes to publish."));
     }
 }

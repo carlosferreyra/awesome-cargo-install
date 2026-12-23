@@ -12,13 +12,6 @@ on:
       - '.github/workflows/**'
   pull_request:
     branches: [main]
-    paths:
-      - 'tools.json'
-      - 'README.md'
-      - 'scripts/**'
-      - 'tests/**'
-      - 'template/**'
-      - '.github/workflows/**'
   workflow_dispatch:
 
 permissions:
@@ -43,6 +36,14 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
+      - name: Enforce the sync pull request file allowlist
+        if: github.event_name == 'pull_request' && github.head_ref == 'chore/sync-crates-release-metadata' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git diff --name-status --no-renames "$BASE_SHA" HEAD |
+            awk -F '\t' 'NF != 2 || $1 != "M" || ($2 != "tools.json" && $2 != "README.md") { bad = 1 } END { exit bad || NR == 0 }'
+
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@nightly
 
@@ -61,16 +62,20 @@ jobs:
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
           PUSH_BASE: ${{ github.event.before }}
+          SYNC_PR: ${{ github.head_ref == 'chore/sync-crates-release-metadata' && github.event.pull_request.head.repo.full_name == github.repository }}
         run: |
           args=()
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
             args=(--diff-base "$PR_BASE")
+            if [ "$SYNC_PR" = "true" ]; then
+              args+=(--allow-generated)
+            fi
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
             base="$PUSH_BASE"
             if [ "$base" = "0000000000000000000000000000000000000000" ]; then
               base=$(git merge-base origin/main HEAD)
             fi
-            args=(--diff-base "$base")
+            args=(--diff-base "$base" --allow-generated)
           fi
           cargo +nightly -Zscript scripts/checks.rs -- "${args[@]}" 2>&1 | tee validation.log
 

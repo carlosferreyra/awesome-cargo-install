@@ -93,6 +93,7 @@ impl Logger {
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     let mut diff_base: Option<String> = None;
+    let mut allow_generated = false;
     let mut i = 1;
     while i < args.len() {
         match args[i].as_str() {
@@ -101,8 +102,9 @@ fn main() -> ExitCode {
                 i += 1;
                 diff_base = args.get(i).cloned();
             }
+            "--allow-generated" => allow_generated = true,
             "-h" | "--help" => {
-                println!("usage: checks [--diff-base <ref>]");
+                println!("usage: checks [--diff-base <ref> [--allow-generated]]");
                 return ExitCode::SUCCESS;
             }
             other => {
@@ -221,13 +223,12 @@ fn main() -> ExitCode {
     }
 
     if let Some(base) = diff_base {
-        match validate_generated_metadata_unchanged(&base, "tools.json") {
-            Ok(()) => {}
-            Err(errors) => {
-                all_valid = false;
-                for error in errors {
-                    log.error(&error);
-                }
+        if !allow_generated
+            && let Err(errors) = validate_generated_metadata_unchanged(&base, "tools.json")
+        {
+            all_valid = false;
+            for error in errors {
+                log.error(&error);
             }
         }
 

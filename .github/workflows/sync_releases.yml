@@ -18,17 +18,18 @@ env:
   CARGO_HOME: ${{ github.workspace }}/.cargo-home
 
 jobs:
-  sync:
-    if: github.ref == 'refs/heads/main'
+  generate:
+    if: github.repository == 'carlosferreyra/awesome-cargo-install' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    permissions:
-      contents: write
+    outputs:
+      changed: ${{ steps.patch.outputs.changed }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v6
         with:
-          ref: main
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: Install Rust (nightly, for cargo -Zscript)
         uses: dtolnay/rust-toolchain@nightly
@@ -68,20 +69,23 @@ jobs:
           cargo +nightly -Zscript scripts/readme.rs 2>&1 | tee readme.log
           cargo +nightly -Zscript scripts/readme.rs -- --check 2>&1 | tee -a readme.log
 
-      - name: Commit and push metadata changes
-        id: publish
+      - name: Prepare the validated metadata patch
+        id: patch
         shell: bash
         run: |
-          if git diff --quiet -- tools.json README.md; then
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-            exit 0
+          git diff --check -- README.md tools.json
+          git diff --binary -- README.md tools.json > "$RUNNER_TEMP/metadata.patch"
+          if [[ -s "$RUNNER_TEMP/metadata.patch" ]]; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- tools.json README.md
-          git commit -m 'chore(tools): sync latest crates.io release metadata [skip ci]'
-          git push origin HEAD:main
-          echo 'changed=true' >> "$GITHUB_OUTPUT"
+
+      - name: Pass the patch to the publish job
+        if: steps.patch.outputs.changed == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: validated-metadata
+          path: ${{ runner.temp }}/metadata.patch
+          retention-days: 1
 
       - name: Summarize metadata sync
         if: always()
@@ -91,8 +95,8 @@ jobs:
           METADATA_STATUS: ${{ steps.metadata.outcome }}
           AFTER_STATUS: ${{ steps.after.outcome }}
           README_STATUS: ${{ steps.readme.outcome }}
-          PUBLISH_STATUS: ${{ steps.publish.outcome }}
-          PUBLISHED_CHANGES: ${{ steps.publish.outputs.changed }}
+          PATCH_STATUS: ${{ steps.patch.outcome }}
+          CHANGED: ${{ steps.patch.outputs.changed }}
         run: cargo +nightly -Zscript scripts/actions_summary.rs sync
 
       - name: Upload failure details
@@ -110,3 +114,101 @@ jobs:
             README.md
           retention-days: 14
           if-no-files-found: ignore
+
+  publish:
+    needs: generate
+    if: needs.generate.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+    environment: crates-sync-publish
+    env:
+      SYNC_BRANCH: chore/sync-crates-release-metadata
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Mint a token for awesome-cargo-install
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CRATES_SYNC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CRATES_SYNC_APP_PRIVATE_KEY }}
+          repositories: awesome-cargo-install
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Verify the App token and required check
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: |
+          gh api installation/repositories |
+            jq -e --arg repo "$GITHUB_REPOSITORY" '[.repositories[].full_name] == [$repo]'
+          gh api "repos/$GITHUB_REPOSITORY/rules/branches/main" | jq -e '
+            any(.[]; .type == "required_status_checks" and
+              any(.parameters.required_status_checks[]; .context == "validate"))'
+
+      - name: Checkout the validated base
+        if: needs.generate.outputs.changed == 'true'
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Download the validated patch
+        if: needs.generate.outputs.changed == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: validated-metadata
+          path: ${{ runner.temp }}/validated-metadata
+
+      - name: Apply the validated patch
+        if: needs.generate.outputs.changed == 'true'
+        run: git apply --include=tools.json --include=README.md "$RUNNER_TEMP/validated-metadata/metadata.patch"
+
+      - name: Require a sync branch owned by this app
+        if: needs.generate.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_AUTHOR: ${{ steps.app.outputs.app-slug }}[bot]
+        shell: bash
+        run: |
+          gh api --method GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f base=main \
+            -f head="$GITHUB_REPOSITORY_OWNER:$SYNC_BRANCH" > "$RUNNER_TEMP/existing-sync-prs.json"
+          jq -e --arg author "$APP_AUTHOR" 'all(.[]; .user.login == $author)' \
+            "$RUNNER_TEMP/existing-sync-prs.json"
+
+      - name: Open or update the metadata PR
+        id: pr
+        if: needs.generate.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
+        with:
+          token: ${{ steps.app.outputs.token }}
+          base: main
+          branch: ${{ env.SYNC_BRANCH }}
+          delete-branch: true
+          title: 'chore(tools): sync latest crates.io release metadata'
+          commit-message: 'chore(tools): sync latest crates.io release metadata'
+          body: 'Automated crates.io release metadata sync.'
+          add-paths: |
+            README.md
+            tools.json
+
+      - name: Enable squash auto-merge
+        if: steps.pr.outputs.pull-request-number != '' && steps.pr.outputs.pull-request-operation != 'closed'
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          APP_AUTHOR: ${{ steps.app.outputs.app-slug }}[bot]
+          PR_NUMBER: ${{ steps.pr.outputs.pull-request-number }}
+          EXPECTED_SHA: ${{ steps.pr.outputs.pull-request-head-sha }}
+        shell: bash
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" > "$RUNNER_TEMP/sync-pr.json"
+          jq -e --arg repo "$GITHUB_REPOSITORY" --arg branch "$SYNC_BRANCH" \
+            --arg author "$APP_AUTHOR" --arg sha "$EXPECTED_SHA" '
+            .state == "open" and (.draft | not) and .user.login == $author and
+            .base.ref == "main" and .head.repo.full_name == $repo and
+            .head.ref == $branch and .head.sha == $sha and
+            (.changed_files >= 1 and .changed_files <= 2)
+          ' "$RUNNER_TEMP/sync-pr.json"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/files" |
+            jq -se 'add | length > 0 and all(.[]; .status == "modified" and
+              (.filename == "tools.json" or .filename == "README.md"))'
+          gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --auto --squash \
+            --match-head-commit "$EXPECTED_SHA"

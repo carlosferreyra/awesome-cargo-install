@@ -235,16 +235,15 @@ Failure reports include installer output; existing binaries on `PATH` do not cou
 |:--|:--|:--|:--|
 | Validate Catalog | Relevant pushes to `main`, PRs targeting `main`, manual | Catalog validation, regression tests, README freshness | None |
 | Validate Installs | Manual only | Full catalog installation checks on Linux | None |
-| Sync Release Metadata | Weekly on Monday at 06:00 UTC, manual on `main` only | Validate, fetch release metadata, regenerate README, publish changes | `tools.json` and `README.md` only |
+| Sync Release Metadata | Weekly on Monday at 06:00 UTC, manual on `main` only | Validate, fetch release metadata, regenerate README, open a pull request that merges once checks pass | `tools.json` and `README.md` only |
 
 Regenerate and commit the README locally alongside catalog or template changes. CI reports a
 stale README rather than rewriting it. Push and PR validation also check newly added crates
-against the event's base commit and reject manual changes to generated release fields.
+against the event's base commit. Pull requests can't change generated fields, except the sync's own.
 
 Install checks have a 120-minute job limit; catalog and sync jobs have 20-minute limits.
 Each workflow writes an Actions summary and uploads diagnostic artifacts on failure.
-Sync runs are serialized, and a concurrent update to `main` causes an ordinary push failure
-rather than overwriting history. Rerun sync against the latest `main` after resolving the cause.
+Sync runs are serialized, and each run updates the same pull request until it merges.
 
 ## Running the scripts locally
 

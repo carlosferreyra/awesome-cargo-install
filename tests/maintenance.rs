@@ -23,7 +23,7 @@ mod tests {
     use std::process::{Command, Output};
 
     use serde_json::{Value as Json, json};
-    use tempfile::{TempDir, tempdir};
+    use tempfile::tempdir;
 
     fn root() -> PathBuf {
         Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap().to_path_buf()
@@ -213,93 +213,67 @@ done
         }
     }
 
-    /// A checkout with a local remote, to run the publishing step against.
-    struct Checkout {
-        directory: TempDir,
-        baseline: String,
-    }
-
-    impl Checkout {
-        fn new() -> Self {
-            let directory = tempdir().unwrap();
-            let mut checkout = Checkout { directory, baseline: String::new() };
-            fs::create_dir(checkout.repo()).unwrap();
-            checkout.git(&["init", "--bare", "../remote.git"]);
-            checkout.git(&["init", "-b", "main"]);
-            checkout.git(&["config", "user.name", "Test"]);
-            checkout.git(&["config", "user.email", "test@example.com"]);
-            checkout.write(&["tools.json", "README.md", "unrelated.txt"], "baseline\n");
-            checkout.git(&["add", "."]);
-            checkout.git(&["commit", "-m", "baseline"]);
-            checkout.git(&["remote", "add", "origin", "../remote.git"]);
-            checkout.git(&["push", "-u", "origin", "main"]);
-            checkout.baseline = checkout.git(&["rev-parse", "HEAD"]);
-            checkout
-        }
-
-        fn repo(&self) -> PathBuf {
-            self.directory.path().join("checkout")
-        }
-
-        fn git(&self, args: &[&str]) -> String {
-            let output = Command::new("git").args(args).current_dir(self.repo()).output().unwrap();
+    /// Run the sync's patch step after `edit` changes a fresh checkout.
+    fn patched_files(edit: &[&str]) -> (String, String) {
+        let directory = tempdir().unwrap();
+        let repo = directory.path().join("checkout");
+        fs::create_dir(&repo).unwrap();
+        let git = |args: &[&str]| {
+            let output = Command::new("git").args(args).current_dir(&repo).output().unwrap();
             assert!(output.status.success(), "{args:?}: {}", output_text(&output));
-            String::from_utf8(output.stdout).unwrap().trim().to_string()
+            String::from_utf8(output.stdout).unwrap()
+        };
+        git(&["init", "-b", "main"]);
+        for name in ["tools.json", "README.md", "unrelated.txt"] {
+            fs::write(repo.join(name), "baseline\n").unwrap();
         }
-
-        fn write(&self, names: &[&str], text: &str) {
-            for name in names {
-                fs::write(self.repo().join(name), text).unwrap();
-            }
+        git(&["add", "."]);
+        git(&["-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "-m", "baseline"]);
+        for name in edit {
+            fs::write(repo.join(name), "changed\n").unwrap();
         }
-
-        fn remote_head(&self) -> String {
-            self.git(&["--git-dir", "../remote.git", "rev-parse", "main"])
+        let outputs = directory.path().join("output");
+        let result = bash(&step("sync_releases.yml", "Prepare the validated metadata patch"), &repo)
+            .env("GITHUB_OUTPUT", &outputs)
+            .env("RUNNER_TEMP", directory.path())
+            .output()
+            .unwrap();
+        assert!(result.status.success(), "{}", output_text(&result));
+        let changed = fs::read_to_string(outputs).unwrap_or_default();
+        if changed.is_empty() {
+            return (changed, String::new());
         }
-
-        /// Run the publishing step. Returns whether it passed and its outputs.
-        fn publish(&self) -> (bool, String) {
-            let outputs = self.directory.path().join("output");
-            let script = step("sync_releases.yml", "Commit and push metadata changes");
-            let result = bash(&script, &self.repo()).env("GITHUB_OUTPUT", &outputs).output().unwrap();
-            (result.status.success(), fs::read_to_string(outputs).unwrap_or_default())
-        }
+        (changed, git(&["apply", "--numstat", "../metadata.patch"]))
     }
 
     #[test]
-    fn no_change_creates_no_commit() {
-        let checkout = Checkout::new();
-        assert_eq!(checkout.publish(), (true, "changed=false\n".into()));
-        assert_eq!(checkout.git(&["rev-parse", "HEAD"]), checkout.baseline);
+    fn sync_publishes_only_generated_files() {
+        assert_eq!(patched_files(&[]), (String::new(), String::new()));
+        assert_eq!(patched_files(&["unrelated.txt"]), (String::new(), String::new()));
+        let (changed, files) = patched_files(&["tools.json", "README.md", "unrelated.txt"]);
+        assert_eq!(changed, "changed=true\n");
+        assert_eq!(files, "1\t1\tREADME.md\n1\t1\ttools.json\n");
     }
 
     #[test]
-    fn only_generated_files_are_published() {
-        let checkout = Checkout::new();
-        checkout.write(&["tools.json", "README.md", "unrelated.txt"], "changed\n");
-        assert_eq!(checkout.publish(), (true, "changed=true\n".into()));
-        let files = checkout.git(&["diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"]);
-        assert_eq!(files, "README.md\ntools.json");
-        assert_eq!(checkout.git(&["status", "--porcelain"]), "M unrelated.txt");
-        assert_eq!(checkout.remote_head(), checkout.git(&["rev-parse", "HEAD"]));
-    }
-
-    #[test]
-    fn concurrent_main_update_is_not_overwritten() {
-        let checkout = Checkout::new();
-        checkout.git(&["clone", "-b", "main", "../remote.git", "../other"]);
-        let other = |args: &[&str]| checkout.git(&[&["-C", "../other"], args].concat());
-        other(&["config", "user.name", "Other"]);
-        other(&["config", "user.email", "other@example.com"]);
-        fs::write(checkout.directory.path().join("other/unrelated.txt"), "concurrent change\n").unwrap();
-        other(&["commit", "-am", "concurrent change"]);
-        other(&["push", "origin", "main"]);
-        let expected = other(&["rev-parse", "HEAD"]);
-
-        checkout.write(&["tools.json"], "metadata change\n");
-        let (passed, outputs) = checkout.publish();
-        assert!(!passed);
-        assert!(!outputs.contains("changed=true"));
-        assert_eq!(checkout.remote_head(), expected);
+    fn only_the_sync_may_change_generated_fields() {
+        let directory = tempdir().unwrap();
+        let path = directory.path();
+        executable(&path.join("cargo"), "#!/bin/sh\necho \"$@\"\n");
+        for (event, sync, allowed) in
+            [("pull_request", "false", false), ("pull_request", "true", true), ("push", "false", true)]
+        {
+            let output = bash(&step("ci.yml", "Validate catalog"), path)
+                .env("PATH", path_with(path))
+                .env("GITHUB_EVENT_NAME", event)
+                .env("PR_BASE", "base")
+                .env("PUSH_BASE", "base")
+                .env("SYNC_PR", sync)
+                .output()
+                .unwrap();
+            let text = output_text(&output);
+            assert!(text.contains("--diff-base base"), "{event}: {text}");
+            assert_eq!(text.contains("--allow-generated"), allowed, "{event} {sync}: {text}");
+        }
     }
 }
