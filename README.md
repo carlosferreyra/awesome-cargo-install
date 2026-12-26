@@ -30,14 +30,14 @@ Inspired by <a href="https://github.com/rust-unofficial/awesome-rust">awesome-ru
 > [`cargo-binstall`](https://github.com/cargo-bins/cargo-binstall) first, then replace
 > `cargo install <crate>` with `cargo binstall <crate>`.
 
-**101 tools across 13 categories.**
+**102 tools across 13 categories.**
 
 ## Contents
 
 
 - [Command-line Utilities](#command-line-utilities) (8)
 - [File Management](#file-management) (12)
-- [Data Processing](#data-processing) (6)
+- [Data Processing](#data-processing) (7)
 - [Shells, Prompts & Terminals](#shells-prompts-and-terminals) (7)
 - [Git & Version Control](#git-and-version-control) (5)
 - [Build Tools & Task Runners](#build-tools-and-task-runners) (5)
@@ -209,6 +209,7 @@ cargo binstall yazi-fm yazi-cli
 | Name | Description | Executable(s) | Latest release | Popularity | Activity | License and labels |
 |:-----|:------------|:--------------|:---------------|:-----------|:---------|:-------------------|
 | [choose](https://github.com/theryangeary/choose) | A human-friendly and fast alternative to `cut` and (sometimes) `awk` | `choose` | 1.3.7<br>2025-08-26 | ★ 2.3k<br>↓ 705 | 7 contributors<br>4 open PRs | GPL-3.0-or-later<br>**Quiet** |
+| [claude-limit-saver](https://github.com/aaqilmohamedkt/claude-limit-saver) | Compress LLM prompts and context locally to make Claude usage limits last longer | `clsaver` | — | — | — | — |
 | [jaq](https://github.com/01mf02/jaq) | A clone of jq — a JSON data processing tool | `jaq` | 3.2.0<br>2026-11-19 | ★ 3.8k<br>↓ 2.9k | 40 contributors<br>6 open PRs | MIT |
 | [jql](https://github.com/yamafaktory/jql) | A JSON Query Language CLI tool | `jql` | 9.0.6<br>2026-12-07 | ★ 1.6k<br>↓ 7.6k | 23 contributors<br>0 open PRs | MIT OR Apache-2.0 |
 | [qsv](https://github.com/dathere/qsv) | CSVs sliced, diced & analyzed — a blazing-fast data-wrangling toolkit | `qsv` | 16.1.0<br>2026-02-15 | ★ 3.9k<br>↓ 127 | 100 contributors<br>4 open PRs | MIT OR Unlicense |
