@@ -552,6 +552,13 @@
               "Quiet"
             ]
           }
+        },
+        "claude-limit-saver": {
+          "description": "Compress LLM prompts and context locally to make Claude usage limits last longer",
+          "url": "https://github.com/aaqilmohamedkt/claude-limit-saver",
+          "execs": [
+            "clsaver"
+          ]
         }
       }
     },
